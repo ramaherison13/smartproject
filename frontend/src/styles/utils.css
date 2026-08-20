@@ -1,0 +1,378 @@
+/* =========================================================
+   VARIABLES / THEME
+   ========================================================= */
+
+:root {
+  --font: 'Inter', system-ui, sans-serif;
+
+  --bg: #f7f8fa;
+  --bg-card: #ffffff;
+  --bg-hover: #f1f3f5;
+  --text: #1c1e21;
+  --text-light: #6b7075;
+  --border: #e2e4e8;
+
+  --primary: #2563eb;
+  --primary-hover: #1e4fc7;
+
+  --danger: #d93025;
+  --success: #16a34a;
+  --warning: #f59e0b;
+
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(0,0,0,0.06);
+  --transition: 180ms ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111418;
+    --bg-card: #181b20;
+    --bg-hover: #22262b;
+    --text: #f5f6f7;
+    --text-light: #9da2a9;
+    --border: #2c3238;
+    --shadow: 0 4px 16px rgba(0,0,0,0.45);
+  }
+}
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  transition: background var(--transition), color var(--transition);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.layout-content {
+  margin-left: 240px;
+  flex: 1;
+  padding: 25px;
+}
+
+@media (max-width: 820px) {
+  .sidebar {
+    transform: translateX(-110%);
+    transition: var(--transition);
+    z-index: 1000;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .layout-content {
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   SIDEBAR LINKS
+   ========================================================= */
+
+.sidebar-title {
+  font-size: 22px;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.side-link {
+  padding: 12px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  margin-bottom: 8px;
+  font-weight: 500;
+  transition: background var(--transition);
+}
+
+.side-link:hover {
+  background: var(--bg-hover);
+}
+
+.side-link.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+  height: 60px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-radius: var(--radius);
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================================
+   DASHBOARD STATS
+   ========================================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-title {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* =========================================================
+   PROJECT CARDS
+   ========================================================= */
+
+.project-card {
+  background: var(--bg-card);
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.project-card:hover {
+  background: var(--bg-hover);
+  transform: translateY(-5px);
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+}
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+.alert {
+  padding: 10px 14px;
+  background: var(--bg-hover);
+  border-left: 4px solid var(--warning);
+  border-radius: var(--radius);
+  margin-top: 10px;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.input {
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  width: 100%;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+}
+
+/* css pour project */
+.btn-ghost {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--text);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-hover);
+}
+
+.btn-ghost.danger {
+  color: var(--danger);
+}
+
+.btn-ghost.danger:hover {
+  background: rgba(217,48,37,0.12);
+}
+
+/* ===================== PROJECT CARD PREMIUM ===================== */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  background: var(--bg-card);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  border-color: var(--primary);
+}
+
+/* Top part */
+.pc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.pc-icon {
+  background: var(--bg-hover);
+  padding: 8px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Status */
+.pc-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* Title */
+.pc-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+/* Description */
+.pc-desc {
+  font-size: 14px;
+  color: var(--text-soft);
+  min-height: 38px;
+}
+
+/* Progress bar */
+.pc-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.pc-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 6px;
+  transition: width 0.25s ease;
+}
+
+/* Progress info */
+.pc-progress-info {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-top: 8px;
+}
+

@@ -1,0 +1,29 @@
+/* ===============================
+   THEME
+=============================== */
+
+:root {
+  --color-bg: #0f1217;
+  --color-bg-light: #1a1f25;
+  --color-bg-card: #161b22;
+
+  --color-primary: #3b82f6;
+  --color-primary-light: #60a5fa;
+
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-success: #22c55e;
+
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+
+  --radius: 12px;
+  --shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}

@@ -1,0 +1,103 @@
+/* ================================
+   NAVBAR
+================================ */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  background: var(--color-bg-light);
+  border-bottom: 1px solid #222830;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* Brand */
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Links */
+.navbar-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.navbar-links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  transition: var(--transition);
+}
+
+.navbar-links a:hover {
+  background: var(--color-bg-card);
+  color: var(--color-primary-light);
+}
+
+.navbar-links a.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* User Section */
+.navbar-right .navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-bg-card);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+/* Hamburger Icon (Mobile Only) */
+.navbar-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+/* Mobile styles */
+@media (max-width: 820px) {
+  .navbar-links {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: var(--color-bg-light);
+    padding: 15px 0;
+    border-bottom: 1px solid #222830;
+    display: none;
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .navbar-hamburger {
+    display: block;
+  }
+}

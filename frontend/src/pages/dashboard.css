@@ -1,0 +1,138 @@
+/* =========================
+   KPI Cards
+========================= */
+.kpi-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.kpi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.kpi-count {
+  font-size: 1.6rem;
+  font-weight: 700;
+  animation: countAnim 0.6s ease-in-out;
+  color: #212529;
+}
+
+@keyframes countAnim {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* =========================
+   Progress Bar Large
+========================= */
+.progress-bar-lg {
+  height: 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 24px;
+  border-radius: 12px;
+}
+
+/* =========================
+   Project Cards
+========================= */
+.project-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   Hover Scale Utility
+========================= */
+.hover-scale {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.hover-scale:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   Background Gradient Utility
+========================= */
+.bg-gradient {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* =========================
+   Cards & Text Styling
+========================= */
+.card {
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.card-body h5 {
+  font-weight: 600;
+}
+
+.card-body .text-muted {
+  font-size: 0.9rem;
+}
+
+.badge {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* =========================
+   Recommandations IA
+========================= */
+.recommendations-ia {
+  background-color: #e3f7ff; /* bleu clair */
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.recommendations-ia h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #0d6efd; /* bleu bootstrap */
+}
+
+.recommendations-ia ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* =========================
+   Replanification
+========================= */
+.replans {
+  background-color: #fff3cd; /* jaune clair */
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.replans h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #856404; /* marron bootstrap */
+}
+
+.replans ul {
+  margin: 0;
+  padding-left: 20px;
+}
